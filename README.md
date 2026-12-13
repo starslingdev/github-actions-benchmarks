@@ -73,7 +73,7 @@ attached to the run as a `results.json` artifact. See the [Actions tab](../../ac
 
 ## Running
 
-Both workflows run on demand, with `replicas` (1–40, default 5) jobs per runner:
+Both workflows run on demand, with `replicas` (1–28, default 5) jobs per runner:
 
 ```sh
 gh workflow run typescript-mastra.yml

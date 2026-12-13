@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       replicas:
-        description: Jobs per runner (1-40)
+        description: Jobs per runner (1-28)
         type: number
         default: 5
 
