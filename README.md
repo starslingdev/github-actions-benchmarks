@@ -34,11 +34,11 @@ Every benchmark runs the same matrix, defined once in
 [`bench.yml`](.github/workflows/bench.yml): vCPU tier × provider × replica, with `replicas` jobs
 (default 5) per cell:
 
-| vCPU | StarSling | GitHub |
-|---|---|---|
-| 2 | `starsling-ubuntu-26.04-2` | `ubuntu-26.04-2` (larger runner) |
-| 4 | `starsling-ubuntu-26.04` | `ubuntu-26.04` (standard runner) |
-| 8 | `starsling-ubuntu-26.04-8` | `ubuntu-26.04-8` (larger runner) |
+| vCPU | StarSling | GitHub | bead |
+|---|---|---|---|
+| 2 | `starsling-ubuntu-26.04-2` | `ubuntu-26.04-2` (larger runner) | `bead-small` |
+| 4 | `starsling-ubuntu-26.04` | `ubuntu-26.04` (standard runner) | `bead` |
+| 8 | `starsling-ubuntu-26.04-8` | `ubuntu-26.04-8` (larger runner) | `bead-large` |
 
 The vCPU column is what each label advertises. Every job records what it actually got before the
 build starts and warns if the vCPU count differs.

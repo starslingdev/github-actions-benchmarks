@@ -10,3 +10,6 @@ self-hosted-runner:
     - ubuntu-26.04
     - ubuntu-26.04-2
     - ubuntu-26.04-8
+    - bead-small
+    - bead
+    - bead-large
