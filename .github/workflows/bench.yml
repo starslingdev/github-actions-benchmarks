@@ -12,7 +12,7 @@ on:
         type: string
         required: true
       replicas:
-        description: Jobs per runner (1-40)
+        description: Jobs per runner (1-28)
         type: number
         required: true
 
@@ -26,7 +26,7 @@ jobs:
       replicas: ${{ steps.replicas.outputs.list }}
     steps:
       # Expressions have no range(): turn the count into the [1..N] list the matrix fans out over.
-      # 40 keeps 6 runners x N under GitHub's 256-job matrix limit.
+      # 28 keeps 9 runners x N under GitHub's 256-job matrix limit.
       - id: replicas
         env:
           SUITE: ${{ inputs.suite }}
@@ -37,8 +37,8 @@ jobs:
             typescript-mastra | rust-spotify-player) ;;
             *) echo "::error::unknown suite '$SUITE'"; exit 1 ;;
           esac
-          if ! [[ "$REPLICAS" =~ ^[0-9]+$ ]] || (( REPLICAS < 1 || REPLICAS > 40 )); then
-            echo "::error::replicas must be 1-40, got '$REPLICAS'"
+          if ! [[ "$REPLICAS" =~ ^[0-9]+$ ]] || (( REPLICAS < 1 || REPLICAS > 28 )); then
+            echo "::error::replicas must be 1-28, got '$REPLICAS'"
             exit 1
           fi
           echo "list=[$(seq 1 "$REPLICAS" | paste -sd, -)]" >> "$GITHUB_OUTPUT"
@@ -50,11 +50,14 @@ jobs:
       fail-fast: false
       matrix:
         vcpu: [2, 4, 8]
-        provider: [starsling, github]
+        provider: [starsling, github, bead]
         replica: ${{ fromJSON(needs.plan.outputs.replicas) }}
         include:
           - { vcpu: 2, provider: starsling, label: starsling-ubuntu-26.04-2 }
           - { vcpu: 2, provider: github, label: ubuntu-26.04-2 }
+          - { vcpu: 2, provider: bead, label: bead-small }
+          - { vcpu: 4, provider: bead, label: bead }
+          - { vcpu: 8, provider: bead, label: bead-large }
           - { vcpu: 4, provider: starsling, label: starsling-ubuntu-26.04 }
           # GitHub's standard runner, 4 vCPU in public repositories (2 and 8 are the org's larger
           # runners).

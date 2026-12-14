@@ -34,11 +34,17 @@ Every benchmark runs the same matrix, defined once in
 [`bench.yml`](.github/workflows/bench.yml): vCPU tier × provider × replica, with `replicas` jobs
 (default 5) per cell:
 
-| vCPU | StarSling | GitHub |
-|---|---|---|
-| 2 | `starsling-ubuntu-26.04-2` | `ubuntu-26.04-2` (larger runner) |
-| 4 | `starsling-ubuntu-26.04` | `ubuntu-26.04` (standard runner) |
-| 8 | `starsling-ubuntu-26.04-8` | `ubuntu-26.04-8` (larger runner) |
+| vCPU | StarSling | GitHub | bead |
+|---|---|---|---|
+| 2 | `starsling-ubuntu-26.04-2` | `ubuntu-26.04-2` (larger runner) | `bead-small` |
+| 4 | `starsling-ubuntu-26.04` | `ubuntu-26.04` (standard runner) | `bead` |
+| 8 | `starsling-ubuntu-26.04-8` | `ubuntu-26.04-8` (larger runner) | `bead-large` |
+
+bead uses Debian 13, with 4, 8, or 16 GiB RAM and 40, 40, or 80 GiB usable
+disk across the three labels above. Each job gets a fresh microVM that is
+deleted when the job ends. CI costs $0.003, $0.006, or $0.012 per minute,
+billed per second. The benchmarks use the same cold-cache methodology.
+See [runner labels and billing](https://docs.bead.run/use-cases/ci-cd).
 
 The vCPU column is what each label advertises. Every job records what it actually got before the
 build starts and warns if the vCPU count differs.
@@ -73,7 +79,7 @@ attached to the run as a `results.json` artifact. See the [Actions tab](../../ac
 
 ## Running
 
-Both workflows run on demand, with `replicas` (1–40, default 5) jobs per runner:
+Both workflows run on demand, with `replicas` (1–28, default 5) jobs per runner:
 
 ```sh
 gh workflow run typescript-mastra.yml
