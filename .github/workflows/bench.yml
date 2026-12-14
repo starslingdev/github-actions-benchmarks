@@ -45,7 +45,7 @@ jobs:
 
   bench:
     needs: plan
-    name: ${{ matrix.provider }} · ${{ matrix.vcpu }} vCPU · ${{ matrix.label }} · ${{ matrix.replica }}
+    name: ${{ matrix.vcpu }} vCPU · ${{ matrix.label }} · ${{ matrix.replica }}
     strategy:
       fail-fast: false
       matrix:
